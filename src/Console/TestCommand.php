@@ -6,8 +6,8 @@ use AgencyFirewall\LaravelGuardian\Reporter;
 use Illuminate\Console\Command;
 
 /**
- * Says whether the Guardian's socket is there. It sends nothing: the Guardian takes signals from
- * PHP-FPM only, never from the command line.
+ * Says whether the Guardian's socket is there. It sends nothing: a signal would get an address
+ * banned.
  */
 class TestCommand extends Command
 {

@@ -5,9 +5,10 @@
     "license": "MIT",
     "keywords": [
         "laravel",
-        "livewire",
         "security",
         "firewall",
+        "waf",
+        "livewire",
         "agency-firewall"
     ],
     "homepage": "https://agencyfirewall.com",
@@ -26,6 +27,8 @@
         "laravel/framework": "^12.0|^13.0"
     },
     "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.29",
         "livewire/livewire": "^3.6.4|^4.0",
         "orchestra/testbench": "^10.0|^11.0",
         "phpunit/phpunit": "^11.5|^12.0"
@@ -42,6 +45,16 @@
         "psr-4": {
             "AgencyFirewall\\LaravelGuardian\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "pint": "vendor/bin/pint",
+        "phpstan": "vendor/bin/phpstan analyse",
+        "qa": [
+            "@pint",
+            "@phpstan",
+            "@test"
+        ]
     },
     "extra": {
         "laravel": {

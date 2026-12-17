@@ -13,15 +13,14 @@ use Illuminate\Http\Request;
  */
 class Reporter
 {
-    /** The datagrams sent during this process, for tests. */
+    /** @var list<string> The datagrams sent during this process, for tests. */
     public array $sent = [];
 
     public function __construct(
         private readonly string $socket,
         private readonly bool $enabled = true,
         private readonly bool $record = false,
-    ) {
-    }
+    ) {}
 
     public function report(Signal $signal, Request $request): void
     {
@@ -49,7 +48,8 @@ class Reporter
 
     private function send(Signal $signal, Request $request): void
     {
-        $remote = (string) $request->server('REMOTE_ADDR', '');
+        $remote = $request->server('REMOTE_ADDR');
+        $remote = is_string($remote) ? $remote : '';
         $datagram = json_encode([
             'v' => 1,
             'signal' => $signal->value,

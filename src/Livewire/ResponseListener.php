@@ -20,9 +20,7 @@ class ResponseListener
         'Livewire\Features\SupportLifecycleHooks\DirectlyCallingLifecycleHooksNotAllowedException' => Signal::LifecycleCall,
     ];
 
-    public function __construct(private readonly Reporter $reporter)
-    {
-    }
+    public function __construct(private readonly Reporter $reporter) {}
 
     public function handle(RequestHandled $event): void
     {

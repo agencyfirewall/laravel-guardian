@@ -17,8 +17,7 @@ class Guard
     public function __construct(
         private readonly Reporter $reporter,
         private readonly bool $refuse = true,
-    ) {
-    }
+    ) {}
 
     public function handle(Request $request, Closure $next): Response
     {

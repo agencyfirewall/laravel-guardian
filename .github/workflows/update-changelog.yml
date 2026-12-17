@@ -1,0 +1,42 @@
+name: Update Changelog
+
+on:
+  release:
+    types: [released]
+
+permissions: {}
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # target_commitish is a raw commit SHA when the release is cut from a
+          # tag, which would leave the checkout detached. The changelog always
+          # belongs on the default branch.
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Update Changelog
+        uses: stefanzweifel/changelog-updater-action@a938690fad7edf25368f37e43a1ed1b34303eb36 # v1.12.0
+        with:
+          latest-version: ${{ github.event.release.tag_name }}
+          release-notes: ${{ github.event.release.body }}
+
+      # main requires changes to go through a pull request: open one instead of pushing.
+      - name: Open PR with updated CHANGELOG
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          branch: chore/changelog-${{ github.event.release.tag_name }}
+          base: ${{ github.event.repository.default_branch }}
+          title: 'chore: update changelog for ${{ github.event.release.tag_name }}'
+          body: Automated changelog update for ${{ github.event.release.tag_name }}.
+          commit-message: 'chore: update changelog for ${{ github.event.release.tag_name }}'
+          add-paths: CHANGELOG.md
+          delete-branch: true
