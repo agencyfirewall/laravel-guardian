@@ -1,9 +1,9 @@
 name: Release
 
 # Pushing a tag v* (admins only) builds the package's archive, signs it with a
-# GitHub attestation (Sigstore, no key to keep) and opens a draft release with
-# the archive, its signature bundle and the CHANGELOG entry. Publish the draft
-# by hand: releases are immutable once published.
+# GitHub attestation (Sigstore, no key to keep) and publishes a release with the
+# archive, its signature bundle and the CHANGELOG entry. The release is a draft
+# until its files are attached: it is immutable once published.
 
 on:
   push:
@@ -57,7 +57,7 @@ jobs:
             exit 1
           fi
 
-      - name: Open the draft release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -68,3 +68,4 @@ jobs:
             "dist/laravel-guardian-${TAG}.zip" \
             "dist/laravel-guardian-${TAG}.zip.sha256" \
             "dist/laravel-guardian-${TAG}.zip.sigstore.json"
+          gh release edit "$TAG" --draft=false
