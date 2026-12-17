@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * In the `web` group: on Livewire's update route only, refuses (403) an update that smuggles a
- * synthesizer or calls a lifecycle method, before Livewire reads it, and tells the Guardian.
+ * synthesizer or calls a lifecycle method, before Livewire reads it, and tells the Guardian if
+ * there is one. The refusal needs no Guardian.
  */
 class Guard
 {
@@ -25,7 +26,11 @@ class Guard
             return $next($request);
         }
 
-        $signal = Payload::signal($request->input('components'));
+        try {
+            $signal = Payload::signal($request->input('components'));
+        } catch (\Throwable) {
+            $signal = null;
+        }
         if ($signal === null) {
             return $next($request);
         }

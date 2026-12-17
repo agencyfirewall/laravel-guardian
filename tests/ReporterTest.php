@@ -32,6 +32,7 @@ class ReporterTest extends TestCase
                 'signal' => 'locked_property',
                 'site' => 'shop.example.test',
                 'remote_addr' => '173.245.48.1',
+                'forwarded_for' => null,
                 'cf_connecting_ip' => '198.51.100.4',
             ], json_decode($datagram, true));
         } finally {
@@ -59,5 +60,20 @@ class ReporterTest extends TestCase
         $request->server->set('SERVER_NAME', 'shop.example.test');
         $reporter->report(Signal::LifecycleCall, $request);
         $this->assertSame('shop.example.test', json_decode($reporter->sent[0], true)['site']);
+    }
+
+    public function test_behind_a_local_proxy_the_forwarded_address_is_sent(): void
+    {
+        $reporter = new Reporter('/nonexistent/agency-firewall.sock', record: true);
+        $request = Request::create('/livewire/update', 'POST', server: ['REMOTE_ADDR' => '127.0.0.1']);
+        $request->headers->set('X-Forwarded-For', '203.0.113.50, 198.51.100.4');
+        $reporter->report(Signal::Checksum, $request);
+
+        $direct = Request::create('/livewire/update', 'POST', server: ['REMOTE_ADDR' => '198.51.100.9']);
+        $direct->headers->set('X-Forwarded-For', '203.0.113.50');
+        $reporter->report(Signal::Checksum, $direct);
+
+        $this->assertSame('198.51.100.4', json_decode($reporter->sent[0], true)['forwarded_for']);
+        $this->assertNull(json_decode($reporter->sent[1], true)['forwarded_for'], 'only behind a proxy of this server');
     }
 }

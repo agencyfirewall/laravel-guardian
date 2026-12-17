@@ -77,6 +77,7 @@ class LivewireTest extends TestCase
             'signal' => 'lifecycle_call',
             'site' => 'localhost',
             'remote_addr' => '203.0.113.7',
+            'forwarded_for' => null,
             'cf_connecting_ip' => null,
         ]], $this->sent());
     }

@@ -1,6 +1,6 @@
 {
     "name": "agencyfirewall/laravel-guardian",
-    "description": "Protects a Laravel application with Agency Firewall: refuses attacks and has the server's Guardian ban the address.",
+    "description": "Protects a Laravel application from known attacks; with Agency Firewall, the attacker's address is banned too.",
     "type": "library",
     "license": "MIT",
     "keywords": [
@@ -11,11 +11,19 @@
         "agency-firewall"
     ],
     "homepage": "https://agencyfirewall.com",
+    "authors": [
+        {
+            "name": "Agency Firewall",
+            "homepage": "https://agencyfirewall.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/agencyfirewall/laravel-guardian/issues",
+        "source": "https://github.com/agencyfirewall/laravel-guardian"
+    },
     "require": {
         "php": "^8.2",
-        "illuminate/contracts": "^12.0|^13.0",
-        "illuminate/http": "^12.0|^13.0",
-        "illuminate/support": "^12.0|^13.0"
+        "laravel/framework": "^12.0|^13.0"
     },
     "require-dev": {
         "livewire/livewire": "^3.6.4|^4.0",
@@ -23,7 +31,7 @@
         "phpunit/phpunit": "^11.5|^12.0"
     },
     "suggest": {
-        "livewire/livewire": "The signals are about Livewire 3 or 4 requests."
+        "livewire/livewire": "Today's protections are for Livewire 3 or 4 applications."
     },
     "autoload": {
         "psr-4": {
