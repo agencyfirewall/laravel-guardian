@@ -1,7 +1,12 @@
-# Security policy
+# Security Policy
 
-Laravel Guardian is a security package, so we take reports seriously.
+**PLEASE DON'T DISCLOSE SECURITY-RELATED ISSUES PUBLICLY, [SEE BELOW](#reporting-a-vulnerability).**
 
-If you find a vulnerability, or a way around one of its protections, please do not open a public issue. Report it privately through [GitHub's security advisories](https://github.com/agencyfirewall/laravel-guardian/security/advisories/new). We answer within a few days and credit you in the release notes, unless you prefer otherwise.
+## Reporting a Vulnerability
 
-Only the latest release receives security fixes.
+Laravel Guardian is a security package, so we take every report seriously. If you find a vulnerability, or a way around one of its protections, please report it privately through one of these channels:
+
+1. **GitHub Private Vulnerability Reporting** (preferred): go to the repository's **Security** tab and click **"Report a vulnerability"**.
+2. **Email**: send the details to **security@agencyfirewall.com**.
+
+We answer within a few days and credit you in the release notes, unless you prefer otherwise. Only the latest release receives security fixes.
